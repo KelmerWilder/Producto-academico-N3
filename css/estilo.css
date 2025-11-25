@@ -1,0 +1,312 @@
+/* =======================================================
+   1. VARIABLES Y CONFIGURACIÓN BASE (TU DISEÑO)
+   ======================================================= */
+:root {
+  /* TUS VARIABLES ORIGINALES */
+  --color-fondo: #fffaf2;
+  --color-principal: #f7b267; /* Naranja claro */
+  --color-secundario: #f79d65; /* Naranja medio */
+  --color-texto: #4a3f35; /* Café oscuro */
+  --color-header: #d98b4a; /* Naranja oscuro */
+  --color-hover: #f25c05; /* Naranja fuerte */
+  --color-borde: #f0d4a5;
+  --color-blanco: #fff;
+  --sombra: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --transicion: all 0.3s ease;
+  --fuente-principal: 'Arial', sans-serif;
+
+  /* VARIABLE EXTRA PARA CUMPLIR RÚBRICA (POLIMORFISMO/OFERTA) */
+  --color-oferta: #e63946; /* Rojo para destacar ofertas sobre el naranja */
+}
+
+/* RESETEO GENERAL */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background-color: var(--color-fondo);
+  font-family: var(--fuente-principal);
+  color: var(--color-texto);
+  line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* CRITERIO 8 DE LA RÚBRICA: ACCESIBILIDAD (FOCO VISUAL) */
+input:focus, button:focus, a:focus {
+    outline: 3px solid var(--color-hover);
+    outline-offset: 2px;
+}
+
+/* =======================================================
+   2. ENCABEZADO Y NAVEGACIÓN
+   ======================================================= */
+header {
+  /* Usando tu estilo .section-1 y .header combinados */
+  background: linear-gradient(90deg, var(--color-principal), var(--color-secundario));
+  padding: 1em 2em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--sombra);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo { 
+    height: 60px; 
+    width: auto; 
+    background: white; 
+    padding: 5px; 
+    border-radius: 50%; /* Pequeño ajuste para que el logo resalte en el degradado */
+}
+
+/* Adaptando tu clase .menu a la etiqueta nav */
+nav {
+  display: flex;
+  gap: 1em;
+}
+
+nav a {
+  color: var(--color-texto); /* Ajuste para contraste sobre naranja */
+  font-weight: bold;
+  padding: 0.5em 1em;
+  border-radius: 5px;
+  background-color: rgba(255,255,255, 0.4); /* Fondo semitransparente */
+  transition: var(--transicion);
+}
+
+nav a:hover {
+  background-color: var(--color-blanco);
+  color: var(--color-hover);
+}
+
+/* =======================================================
+   3. SECCIONES GENERALES (HERO Y PRESENTACIÓN)
+   ======================================================= */
+section {
+    padding: 2em;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hero, .presentacion {
+    text-align: center;
+    background-color: var(--color-blanco);
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+    padding: 2em;
+    margin-bottom: 2em;
+    box-shadow: var(--sombra);
+}
+
+h1, h2 {
+    color: var(--color-header);
+    margin-bottom: 0.5em;
+}
+
+img { max-width: 100%; border-radius: 10px; }
+
+/* =======================================================
+   4. TIENDA DE PRODUCTOS (ADAPTADO A TU CSS)
+   ======================================================= */
+.productos h1 {
+  text-align: center;
+  color: var(--color-header);
+  font-size: 2em;
+  margin-bottom: 1em;
+}
+
+/* Grid contenedor */
+#lista-productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2em;
+}
+
+/* ESTILO DE TARJETA (Basado en tu .galeria figure y .s2-contenido) */
+.producto {
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  transition: transform 0.3s ease;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative; /* Necesario para la etiqueta de oferta */
+}
+
+.producto:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.producto img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: var(--transicion);
+}
+
+.producto:hover img {
+  filter: brightness(105%);
+}
+
+.producto h3 {
+  padding: 1em 0.5em 0 0.5em;
+  color: var(--color-texto);
+}
+
+.producto p {
+  padding: 0.5em;
+  font-weight: bold;
+  color: var(--color-header);
+}
+
+/* BOTONES (Basado en tu .btn-enviar) */
+button {
+  background-color: var(--color-header);
+  color: var(--color-blanco);
+  padding: 0.8em;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: var(--transicion);
+  width: 100%; /* Botón ocupa todo el ancho abajo */
+  font-size: 1em;
+}
+
+button:hover {
+  background-color: var(--color-hover);
+}
+
+/* =======================================================
+   5. AGREGADOS OBLIGATORIOS RÚBRICA (Polimorfismo & Eventos)
+   ======================================================= */
+
+/* Estilo visual para PRODUCTOS EN OFERTA (Polimorfismo) */
+.producto.oferta {
+    border: 2px solid var(--color-oferta);
+}
+
+/* Etiqueta flotante de oferta */
+.producto.oferta::before {
+    content: "¡OFERTA!";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--color-oferta);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    font-weight: bold;
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Precios */
+.precio-tachado {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 0.9em;
+    margin-right: 5px;
+}
+.precio-oferta {
+    color: var(--color-oferta);
+    font-size: 1.2em;
+}
+
+/* Elemento para demostrar PROPAGACIÓN DE EVENTOS */
+.info-extra {
+    font-size: 0.8em;
+    color: #888;
+    margin-bottom: 10px;
+    cursor: help;
+    border-top: 1px dashed var(--color-borde);
+    padding-top: 5px;
+}
+
+/* =======================================================
+   6. CARRITO DE COMPRAS (ADAPTADO A TU .tabla-clientes)
+   ======================================================= */
+.carrito { padding: 2em; }
+
+/* Contenedor responsivo */
+.tabla-carrito, .carrito table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-blanco);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  margin-top: 1em;
+}
+
+/* Encabezados de tabla */
+th {
+  background-color: var(--color-principal); /* Tu color naranja claro */
+  color: var(--color-texto);
+  padding: 1em;
+  text-transform: uppercase;
+  font-size: 0.9em;
+}
+
+/* Celdas */
+td {
+  padding: 1em;
+  text-align: center;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+tr:hover {
+  background-color: #fff8e1; /* Un tono crema muy suave al pasar el mouse */
+}
+
+/* Botón eliminar pequeño */
+.btn-eliminar {
+  background-color: var(--color-secundario);
+  width: auto;
+  padding: 0.5em 1em;
+  border-radius: 5px;
+}
+.btn-eliminar:hover {
+  background-color: var(--color-oferta); /* Rojo al querer eliminar */
+}
+
+.total {
+    text-align: right;
+    margin-top: 2em;
+    font-size: 1.5em;
+    color: var(--color-header);
+    font-weight: bold;
+}
+
+.btn-comprar {
+    display: inline-block;
+    width: auto;
+    padding: 1em 2em;
+    margin-top: 1em;
+    border-radius: 5px;
+}
+
+/* =======================================================
+   7. FOOTER
+   ======================================================= */
+footer {
+  background-color: var(--color-header);
+  color: var(--color-blanco);
+  text-align: center;
+  padding: 2em 0;
+  margin-top: 3em;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  header { flex-direction: column; gap: 1em; }
+  nav { flex-wrap: wrap; justify-content: center; }
+  .producto { margin-bottom: 1em; }
+}

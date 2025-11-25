@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras</title>
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<header>
+    <img src="img/logoo.png" alt="Logo Panadería" class="logo">
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="carrito.html">Carrito</a>
+    </nav>
+</header>
+
+<section class="carrito">
+    <h1>Tu Carrito de Compras</h1>
+
+    <table id="tablaCarrito">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+                <th>Quitar</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Se llena dinámicamente mediante JS -->
+        </tbody>
+    </table>
+
+    <div class="total">
+        <h2>Total: S/ <span id="totalCarrito">0.00</span></h2>
+        <button class="btn-comprar">Finalizar Compra</button>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 Panadería Artesanal | Todos los derechos reservados</p>
+</footer>
+
+<script src="JavaScript/carrito.js"></script>
+
+</body>
+</html>
